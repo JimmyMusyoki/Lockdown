@@ -87,27 +87,6 @@ const refreshSavedPcsBtn = document.getElementById('refresh-saved-pcs');
 const savedPcsView = document.getElementById('saved-pcs');
 const savedPcCards = document.getElementById('saved-pc-cards');
 const selectAllSaved = document.getElementById('select-all-saved');
-const speedTestBtn = document.getElementById('speed-test');
-const speedDownload = document.getElementById('speed-download');
-const speedLatency = document.getElementById('speed-latency');
-const governorTestBtn = document.getElementById('governor-test');
-const governorValue = document.getElementById('governor-value');
-const governorDownload = document.getElementById('governor-download');
-const governorUpload = document.getElementById('governor-upload');
-const governorLatency = document.getElementById('governor-latency');
-const governorTime = document.getElementById('governor-time');
-const governorTitle = document.getElementById('governor-title');
-const governorMessage = document.getElementById('governor-message');
-const speedLiveState = document.getElementById('speed-live-state');
-const governorPointer = document.getElementById('governor-pointer');
-const governorPhase = document.getElementById('governor-phase');
-const progressLabel = document.getElementById('progress-label');
-const progressBar = document.getElementById('progress-bar');
-const dialTicks = document.getElementById('dial-ticks');
-const usageChart = document.getElementById('usage-chart');
-const usageEmpty = document.getElementById('usage-empty');
-const usageCurrent = document.getElementById('usage-current');
-const usageUpdated = document.getElementById('usage-updated');
 const dashboardOnline = document.getElementById('dashboard-online');
 const dashboardOffline = document.getElementById('dashboard-offline');
 const dashboardDeviceList = document.getElementById('dashboard-device-list');
@@ -131,9 +110,7 @@ let pcCurrentRelativePath = '';
 let pcSelectedRoot = '';
 let pcAppsLoaded = false;
 let pcRefreshTimer;
-let speedRefreshTimer;
 let discoveredDevices = [];
-let usageReadings = [];
 let networkGroups = [];
 let activeTab = 'overview';
 let agentSessionExpiresAt = 0;
@@ -153,13 +130,6 @@ const gamingSites = [
   'twitch.tv', 'kick.com', 'poki.com', 'crazygames.com', 'kongregate.com', 'miniclip.com', 'itch.io',
   'newgrounds.com', 'armorgames.com', 'y8.com', 'coolmathgames.com', 'addictinggames.com', 'gamesgames.com', 'gameflare.com'
 ];
-
-for (let index = 0; index <= 50; index += 1) {
-  const tick = document.createElement('i');
-  tick.style.transform = `rotate(${-135 + index * 5.4}deg)`;
-  tick.className = index % 5 === 0 ? 'major-tick' : 'minor-tick';
-  dialTicks.appendChild(tick);
-}
 
 function showToast(message) {
   toast.textContent = message;
@@ -301,44 +271,6 @@ function renderDashboardDevices(devices) {
     return;
   }
   dashboardDeviceList.innerHTML = devices.slice(0, 4).map((device) => `<div class="dashboard-device"><span class="device-state ${device.online !== false ? 'local' : ''}"></span><strong>${escapeHtml(device.name || device.ip)}</strong><span>${device.online !== false ? 'Online' : 'Offline'}</span></div>`).join('');
-}
-
-function drawUsageChart() {
-  const context = usageChart.getContext('2d');
-  const width = usageChart.width;
-  const height = usageChart.height;
-  context.clearRect(0, 0, width, height);
-  context.strokeStyle = '#e1e8e2';
-  context.lineWidth = 1;
-  for (let index = 1; index < 4; index += 1) {
-    const y = (height / 4) * index;
-    context.beginPath();
-    context.moveTo(0, y);
-    context.lineTo(width, y);
-    context.stroke();
-  }
-  if (!usageReadings.length) return;
-  const max = Math.max(10, ...usageReadings.flatMap((reading) => [reading.download, reading.upload]));
-  const point = (index, value) => ({ x: (index / Math.max(usageReadings.length - 1, 1)) * width, y: height - (value / max) * (height - 18) - 8 });
-  [['download', '#4775b7'], ['upload', '#1f8063']].forEach(([key, color]) => {
-    context.strokeStyle = color;
-    context.lineWidth = 3;
-    context.beginPath();
-    usageReadings.forEach((reading, index) => {
-      const position = point(index, reading[key]);
-      if (index === 0) context.moveTo(position.x, position.y);
-      else context.lineTo(position.x, position.y);
-    });
-    context.stroke();
-  });
-  usageEmpty.classList.add('hidden');
-}
-
-function recordUsage(result) {
-  usageReadings = [...usageReadings, { download: Number(result.downloadMbps) || 0, upload: Number(result.uploadMbps) || 0 }].slice(-12);
-  usageCurrent.textContent = `${result.downloadMbps} Mbps`;
-  usageUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-  drawUsageChart();
 }
 
 function renderGroups() {
@@ -733,71 +665,6 @@ async function syncSavedPcs() {
   }
 }
 
-async function runSpeedTest() {
-  speedTestBtn.disabled = true;
-  speedTestBtn.firstElementChild.textContent = 'Testing...';
-  try {
-    const result = await window.api.networkSpeedTest();
-    speedDownload.textContent = result.downloadMbps;
-    speedLatency.textContent = result.latencyMs;
-    recordUsage(result);
-    showToast('Internet speed test complete');
-  } catch (error) {
-    showToast(`Speed test failed: ${error.message}`);
-  } finally {
-    speedTestBtn.disabled = false;
-    speedTestBtn.firstElementChild.textContent = 'Run speed test';
-  }
-}
-
-async function runGovernorTest() {
-  governorTestBtn.disabled = true;
-  governorTestBtn.firstElementChild.textContent = 'Measuring...';
-  speedLiveState.textContent = 'TESTING';
-  governorPhase.textContent = 'DOWNLOAD';
-  progressLabel.textContent = 'MEASURING DOWNLOAD';
-  progressBar.style.width = '42%';
-  governorTitle.textContent = 'Measuring connection';
-  governorMessage.textContent = 'Reading download throughput and network response time...';
-  try {
-    const result = await window.api.networkSpeedTest();
-    governorValue.textContent = result.downloadMbps;
-    const pointerAngle = -135 + Math.min(Math.max(result.downloadMbps, 0), 1000) * 0.27;
-    governorPointer.style.transform = `rotate(${pointerAngle}deg)`;
-    governorDownload.textContent = `${result.downloadMbps} Mbps`;
-    governorUpload.textContent = `${result.uploadMbps} Mbps`;
-    governorLatency.textContent = `${result.latencyMs} ms`;
-    governorTime.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    governorPhase.textContent = 'COMPLETE';
-    progressLabel.textContent = 'TEST COMPLETE';
-    progressBar.style.width = '100%';
-    governorTitle.textContent = 'Connection test complete';
-    governorMessage.textContent = 'Your network telemetry is ready.';
-    speedLiveState.textContent = 'CONNECTED';
-    recordUsage(result);
-  } catch (error) {
-    speedLiveState.textContent = 'UNAVAILABLE';
-    governorPhase.textContent = 'ERROR';
-    progressLabel.textContent = 'TEST FAILED';
-    progressBar.style.width = '0';
-    governorTitle.textContent = 'Test could not complete';
-    governorMessage.textContent = error.message;
-  } finally {
-    governorTestBtn.disabled = false;
-    governorTestBtn.firstElementChild.textContent = 'Run live test';
-  }
-}
-
-window.api?.onNetworkSpeedStage?.((stage) => {
-  if (stage === 'upload') {
-    governorPhase.textContent = 'UPLOAD';
-    progressLabel.textContent = 'MEASURING UPLOAD';
-    progressBar.style.width = '72%';
-    governorTitle.textContent = 'Checking upload response';
-    governorMessage.textContent = 'Switching direction and measuring upstream throughput...';
-  }
-});
-
 async function saveGroup() {
   await requireAuthentication();
   const name = groupNameInput.value.trim();
@@ -1041,7 +908,6 @@ function setActiveTab(id) {
     const navId = item.getAttribute('href').slice(1);
     item.classList.toggle('active', navId === activeTab);
   });
-  clearInterval(speedRefreshTimer);
   clearInterval(pcRefreshTimer);
   if (activeTab === 'pc') {
     refreshPcStatus();
@@ -1573,9 +1439,7 @@ openSelectedFileSharingBtn.addEventListener('click', async () => {
     updateSavedSelectionState();
   }
 });
-speedTestBtn.addEventListener('click', runSpeedTest);
 document.querySelectorAll('[data-go-tab]').forEach((button) => button.addEventListener('click', () => setActiveTab(button.dataset.goTab)));
-governorTestBtn.addEventListener('click', runGovernorTest);
 checkUpdatesBtn?.addEventListener('click', async () => {
   markUpdateCheck();
   await window.api.checkForUpdates();

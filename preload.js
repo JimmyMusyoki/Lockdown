@@ -46,8 +46,6 @@ contextBridge.exposeInMainWorld('api', {
   downloadSharedFile: (host, file) => ipcRenderer.invoke('download-shared-file', { host, file }),
   relaySharedFile: (sourceHost, file, destinationHosts) => ipcRenderer.invoke('relay-shared-file', { sourceHost, file, destinationHosts }),
   discoverNetwork: () => ipcRenderer.invoke('discover-network'),
-  networkSpeedTest: () => ipcRenderer.invoke('network-speed-test'),
-  onNetworkSpeedStage: (callback) => ipcRenderer.on('network-speed-stage', (_event, stage) => callback(stage)),
   getNetworkGroups: () => ipcRenderer.invoke('get-network-groups'),
   saveNetworkGroup: (group) => ipcRenderer.invoke('save-network-group', group),
   deleteNetworkGroup: (groupId) => ipcRenderer.invoke('delete-network-group', groupId),

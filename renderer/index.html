@@ -76,12 +76,7 @@
           <div class="summary-card accent-green"><span class="summary-label">Protection</span><strong id="protection-state">Ready</strong><span id="protection-detail">No active lock</span></div>
         </section>
 
-        <section class="dashboard-grid" data-tab-section="overview" aria-label="Network overview">
-          <div class="panel usage-panel">
-            <div class="panel-heading"><div class="panel-icon blue">⌁</div><div><h3>Network usage</h3><p>Recent connection activity from speed tests.</p></div><strong id="usage-current" class="usage-current">-- Mbps</strong></div>
-            <div class="usage-chart-wrap"><canvas id="usage-chart" width="720" height="190" aria-label="Network usage graph"></canvas><div id="usage-empty" class="chart-empty">Run a speed test to build your usage graph.</div></div>
-            <div class="chart-legend"><span><i class="legend-download"></i>Download</span><span><i class="legend-upload"></i>Upload</span><span id="usage-updated">No readings yet</span></div>
-          </div>
+        <section class="dashboard-grid" data-tab-section="overview" aria-label="Device status">
           <div class="panel status-panel">
             <div class="panel-heading"><div class="panel-icon green">●</div><div><h3>Device status</h3><p>Online devices discovered on your network.</p></div></div>
             <div class="status-counts"><div><strong id="dashboard-online">0</strong><span>Online</span></div><div><strong id="dashboard-offline">0</strong><span>Offline</span></div></div>
@@ -210,33 +205,6 @@
           <div class="activity-heading"><h3>LAN agent request log</h3><button id="refresh-activity" class="secondary-button" type="button">Refresh</button></div>
           <p class="field-note">Authenticated commands record the client IP and agent endpoint. Browsed websites and HTTPS page content are not logged.</p>
           <div id="activity-list" class="activity-list"><span class="field-note">No LAN requests recorded.</span></div>
-        </section>
-
-        <section class="speed-panel" data-tab-section="overview">
-          <div class="network-icon">⌁</div>
-          <div class="speed-copy"><span class="eyebrow">Connection check</span><h3>Internet speed</h3><p>Measure this computer's current connection. This is separate from LAN device discovery.</p></div>
-          <div class="speed-results"><div><strong id="speed-download">--</strong><span>Mbps download</span></div><div><strong id="speed-latency">--</strong><span>ms latency</span></div></div>
-          <button id="speed-test" class="connect-button"><span>Run speed test</span><span class="button-arrow">→</span></button>
-        </section>
-
-        <section class="speed-view" id="speed-view" data-tab-section="overview">
-          <div class="section-heading speed-heading"><div><span class="eyebrow">Connection telemetry / instrument cluster</span><h2>Internet speed test</h2></div><span id="speed-live-state" class="scope-tag">CONNECTED</span></div>
-          <div class="speed-cluster">
-            <div class="speedometer">
-              <div class="dial-glow"></div><div class="dial-ticks" id="dial-ticks"></div>
-              <div class="dial-arc"></div><div id="governor-pointer" class="governor-pointer"><span></span></div><div class="pointer-hub"></div>
-              <div class="dial-label dial-0">0</div><div class="dial-label dial-100">100</div><div class="dial-label dial-200">200</div><div class="dial-label dial-300">300</div><div class="dial-label dial-400">400</div><div class="dial-label dial-500">500</div><div class="dial-label dial-600">600</div><div class="dial-label dial-700">700</div><div class="dial-label dial-800">800</div><div class="dial-label dial-900">900</div><div class="dial-label dial-1000">1000</div>
-              <div class="dial-center"><span id="governor-phase">READY</span><strong id="governor-value">0</strong><small>Mbps</small></div>
-            </div>
-            <div class="cluster-side">
-              <div class="cluster-state"><span class="status-dot"></span><span id="governor-title">Ready to test your connection</span><small id="governor-message">Precision connection telemetry</small></div>
-              <div class="cluster-stats"><div><span>DOWNLOAD</span><strong id="governor-download">-- Mbps</strong></div><div><span>UPLOAD</span><strong id="governor-upload">-- Mbps</strong></div><div><span>PING</span><strong id="governor-latency">-- ms</strong></div><div><span>JITTER</span><strong id="governor-jitter">4 ms</strong></div><div><span>PACKET LOSS</span><strong id="governor-loss">0.2%</strong></div><div><span>SERVER</span><strong>Nairobi</strong></div></div>
-              <div class="test-progress"><span id="progress-label">READY TO TEST</span><div><i id="progress-bar"></i></div></div>
-              <button id="governor-test" class="primary-action speed-start"><span>START SPEED TEST</span><span class="button-arrow">→</span></button>
-              <small id="governor-time" class="last-checked">No test run yet</small>
-            </div>
-          </div>
-          <div class="network-summary"><div class="summary-title"><span class="eyebrow">Network information</span><strong>MOHI-LAB</strong></div><div><span>PUBLIC IP</span><strong>Detecting...</strong></div><div><span>ISP</span><strong>Starlink</strong></div><div><span>SERVER</span><strong>Nairobi, Kenya</strong></div><div><span>CONNECTION</span><strong class="connected-text"><i></i>Connected</strong></div></div>
         </section>
 
       </main>

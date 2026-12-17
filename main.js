@@ -14,7 +14,6 @@ const lockManager = require('./src/lockManager');
 const networkAgent = require('./src/networkAgent');
 const crypto = require('crypto');
 const networkDiscovery = require('./src/networkDiscovery');
-const networkSpeedTest = require('./src/networkSpeedTest');
 const windowsPermissions = require('./src/windowsPermissions');
 const hotspotBlocker = require('./src/hotspotBlocker');
 const scheduleManager = require('./src/scheduleManager');
@@ -25,7 +24,6 @@ const isBackgroundAgent = process.argv.includes('--background-agent');
 const usesBootAgent = process.platform === 'win32' && app.isPackaged;
 
 let mainWindow;
-let speedWindow;
 let screenViewerWindow;
 const remotePcWindows = new Map();
 let fileSharingWindow;
@@ -352,40 +350,12 @@ function createTray() {
   tray.setToolTip('Lockdown Blocker');
   const menu = Menu.buildFromTemplate([
     { label: 'Open', click: () => mainWindow.show() },
-    { label: 'Open speed monitor', click: () => createSpeedWindow() },
     { label: 'Stop remote screen sharing', enabled: false, click: () => stopScreenView(remoteScreenSession?.id) },
     { type: 'separator' },
     { label: 'Quit Lockdown', click: () => { isQuitting = true; app.quit(); } }
   ]);
   stopScreenSharingMenuItem = menu.items.find((item) => item.label === 'Stop remote screen sharing');
   tray.setContextMenu(menu);
-}
-
-function createSpeedWindow() {
-  if (speedWindow && !speedWindow.isDestroyed()) {
-    speedWindow.show();
-    speedWindow.focus();
-    return;
-  }
-  const { workArea } = screen.getPrimaryDisplay();
-  speedWindow = new BrowserWindow({
-    width: 310,
-    height: 210,
-    x: workArea.x + workArea.width - 326,
-    y: workArea.y + 18,
-    alwaysOnTop: true,
-    frame: false,
-    resizable: false,
-    skipTaskbar: true,
-    icon: appIcon,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      nodeIntegration: false
-    }
-  });
-  speedWindow.loadFile(path.join(__dirname, 'renderer', 'speed.html'));
-  speedWindow.on('closed', () => { speedWindow = null; });
 }
 
 function createScreenViewer(host, name) {
@@ -1271,10 +1241,6 @@ ipcMain.handle('list-shared-files', (_evt, host) => listSharedFiles(validateRemo
 ipcMain.handle('download-shared-file', (_evt, { host, file }) => downloadSharedFile(validateRemoteHost(host), file));
 
 ipcMain.handle('discover-network', () => networkDiscovery.discoverNetwork());
-
-ipcMain.handle('network-speed-test', (event) => networkSpeedTest.measureNetworkSpeed({
-  onStage: (stage) => event.sender.send('network-speed-stage', stage)
-}));
 
 ipcMain.handle('get-network-groups', () => store.load().network?.groups || []);
 
