@@ -8,12 +8,15 @@
 <body>
   <div class="app-shell">
     <aside id="sidebar" class="sidebar">
-      <div class="brand">
-        <div class="brand-mark"><img src="spacecraft.svg" alt="LabGuard spacecraft" /></div>
-        <div>
-          <strong>LabGuard</strong>
-          <span>Focus protection</span>
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark"><img src="spacecraft.svg" alt="LabGuard spacecraft" /></div>
+          <div>
+            <strong>LabGuard</strong>
+            <span>Focus protection</span>
+          </div>
         </div>
+        <button id="sidebar-toggle" class="icon-action sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide navigation" title="Hide navigation"><span class="sidebar-toggle-icon icon-glyph" aria-hidden="true"></span></button>
       </div>
 
       <nav class="side-nav" aria-label="Main navigation">
@@ -41,7 +44,6 @@
           <p id="page-subtitle" class="subtitle">A live view of protection, network health, and connected devices.</p>
         </div>
         <div class="header-actions">
-          <button id="sidebar-toggle" class="icon-action sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide navigation" title="Hide navigation"><span class="sidebar-toggle-icon icon-glyph" aria-hidden="true"></span></button>
           <div class="alert-anchor">
             <button id="alerts-toggle" class="alert-button" type="button" aria-label="Open notifications" aria-expanded="false" title="Notifications">
               <svg class="notification-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>

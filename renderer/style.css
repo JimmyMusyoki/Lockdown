@@ -52,8 +52,32 @@ button, input, textarea { font: inherit; }
   overflow: hidden;
   transition: width .2s ease, flex-basis .2s ease, padding .2s ease;
 }
-.app-shell.sidebar-collapsed .sidebar { width: 0; min-width: 0; flex-basis: 0; padding-left: 0; padding-right: 0; border: 0; }
+.app-shell.sidebar-collapsed .sidebar {
+  width: 48px;
+  min-width: 48px;
+  flex-basis: 48px;
+  align-items: center;
+  padding: 14px 6px;
+  border-right: 1px solid var(--line);
+}
+.app-shell.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+  margin: 0;
+}
+.app-shell.sidebar-collapsed .brand,
+.app-shell.sidebar-collapsed .side-nav,
+.app-shell.sidebar-collapsed .sidebar-note {
+  display: none;
+}
 .brand { display: flex; align-items: center; gap: 11px; margin: 0 8px 58px; }
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 58px;
+}
+.sidebar-header .brand { margin: 0 0 0 8px; }
 .brand-mark {
   display: grid; place-items: center; width: 34px; height: 34px;
   overflow: hidden; border-radius: 10px; background: var(--ink); color: white;
@@ -538,6 +562,17 @@ body[data-theme="dark"] #assign-devices:hover { color: #04170f; background: #8be
 .app-shell.sidebar-collapsed .sidebar-toggle-icon { mask-image: url('../node_modules/lucide-static/icons/sidebar-open.svg'); }
 .app-shell.mobile-nav-open .sidebar-toggle-icon { mask-image: url('../node_modules/lucide-static/icons/sidebar-close.svg'); }
 .sidebar-toggle { flex: 0 0 36px; }
+.sidebar-toggle {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+  border-radius: 8px;
+  background: transparent;
+}
+.sidebar-toggle:hover:not(:disabled) {
+  border-color: rgba(122, 157, 167, .18);
+  background: rgba(255, 255, 255, .55);
+}
 
 @media (max-width: 520px) {
   .saved-device-tools { align-items: flex-start; }
