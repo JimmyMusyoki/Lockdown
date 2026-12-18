@@ -5,10 +5,13 @@ const { app } = require('electron');
 // ProgramData is shared by the boot-time SYSTEM agent and every signed-in user.
 // Electron's userData directory would create one independent block list per account.
 const DATA_DIR = process.platform === 'win32'
-  ? path.join(process.env.ProgramData || 'C:\\ProgramData', 'Lockdown Blocker')
+  ? path.join(process.env.ProgramData || 'C:\\ProgramData', 'LabGuard')
   : app.getPath('userData');
 const DATA_FILE = path.join(DATA_DIR, 'blocklist-data.json');
 const LEGACY_DATA_FILE = path.join(app.getPath('userData'), 'blocklist-data.json');
+const LEGACY_PROGRAM_DATA_FILE = process.platform === 'win32'
+  ? path.join(process.env.ProgramData || 'C:\\ProgramData', 'Lockdown Blocker', 'blocklist-data.json')
+  : null;
 
 const DEFAULT_DATA = {
   blockedSites: [],      // e.g. ["youtube.com", "facebook.com"]
@@ -29,6 +32,10 @@ const DEFAULT_DATA = {
 };
 
 function ensureFile() {
+  if (!fs.existsSync(DATA_FILE) && LEGACY_PROGRAM_DATA_FILE && fs.existsSync(LEGACY_PROGRAM_DATA_FILE)) {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.copyFileSync(LEGACY_PROGRAM_DATA_FILE, DATA_FILE);
+  }
   // The first packaged run upgrades an existing per-user installation without
   // dropping its lists before the machine-wide boot agent is scheduled.
   if (!fs.existsSync(DATA_FILE) && DATA_FILE !== LEGACY_DATA_FILE && fs.existsSync(LEGACY_DATA_FILE)) {

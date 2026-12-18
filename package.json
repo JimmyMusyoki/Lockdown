@@ -1,5 +1,5 @@
 {
-  "name": "lockdown-blocker",
+  "name": "labguard",
   "version": "1.1.6",
   "description": "A Cold Turkey-style website & app blocker with a lock timer",
   "main": "main.js",
@@ -25,8 +25,8 @@
     "selfsigned": "^5.5.0"
   },
   "build": {
-    "appId": "com.jimmy.lockdownblocker",
-    "productName": "Lockdown Blocker",
+    "appId": "com.jimmy.labguard",
+    "productName": "LabGuard",
     "icon": "renderer/spacecraft.png",
     "win": {
       "target": "nsis",

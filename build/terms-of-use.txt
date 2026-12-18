@@ -1,18 +1,18 @@
-LOCKDOWN BLOCKER TERMS OF USE
+LabGuard TERMS OF USE
 
-Please read these terms before installing or using Lockdown Blocker. You must
+Please read these terms before installing or using LabGuard. You must
 accept them in the installer to continue.
 
 1. Permission to use
 
-Lockdown Blocker is provided under the MIT License. These terms explain
+LabGuard is provided under the MIT License. These terms explain
 important responsibilities and risks associated with using the application;
 they do not replace the MIT License or grant rights to third-party software.
 
 2. Administrator access and system changes
 
 The Windows installer and application require administrator privileges for
-some features. Lockdown Blocker can change the Windows hosts file, terminate
+some features. LabGuard can change the Windows hosts file, terminate
 selected processes, create a boot-time background agent that runs as SYSTEM,
 and enable the Windows Network Discovery firewall rules for the private
 network profile. These actions can affect all accounts on the computer,
@@ -29,7 +29,7 @@ starting it and for maintaining access to your computer.
 
 4. Network and remote-management features
 
-When enabled, the LAN agent lets other Lockdown Blocker installations on
+When enabled, the LAN agent lets other LabGuard installations on
 your local network send management commands. Screen viewing and file sharing
 do not require a prompt on the target computer. Use these features only on a
 trusted network, protect access to your computers, and connect only computers
@@ -50,12 +50,12 @@ authorization.
 
 You are responsible for complying with applicable laws and policies, making
 backups of important data, and checking the effects of the application on
-your system and network. Do not rely on Lockdown Blocker as a security
+your system and network. Do not rely on LabGuard as a security
 product, parental-control guarantee, or substitute for supervision.
 
 7. Disclaimer
 
-To the extent permitted by applicable law, Lockdown Blocker is provided
+To the extent permitted by applicable law, LabGuard is provided
 "AS IS", without warranties or guarantees of any kind. The authors and
 contributors are not liable for loss, damage, interruption, blocked access,
 or other consequences arising from installation or use, except where

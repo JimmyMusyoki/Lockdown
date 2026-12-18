@@ -2,16 +2,16 @@
 <html>
 <head>
   <meta charset="UTF-8" />
-  <title>Lockdown Blocker</title>
+  <title>LabGuard</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
     <aside id="sidebar" class="sidebar">
       <div class="brand">
-        <div class="brand-mark"><img src="spacecraft.svg" alt="Lockdown spacecraft" /></div>
+        <div class="brand-mark"><img src="spacecraft.svg" alt="LabGuard spacecraft" /></div>
         <div>
-          <strong>Lockdown</strong>
+          <strong>LabGuard</strong>
           <span>Focus protection</span>
         </div>
       </div>
@@ -29,7 +29,7 @@
           <span class="eyebrow">About</span>
           <span class="mini-badge" id="app-version-sidebar">v--</span>
         </div>
-        <h3>Lockdown Blocker</h3>
+        <h3>LabGuard</h3>
       </div>
     </aside>
 
@@ -43,8 +43,11 @@
         <div class="header-actions">
           <button id="sidebar-toggle" class="icon-action sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide navigation" title="Hide navigation"><span class="sidebar-toggle-icon icon-glyph" aria-hidden="true"></span></button>
           <div class="alert-anchor">
-            <button id="alerts-toggle" class="alert-button" type="button" aria-label="Open alerts" aria-expanded="false" title="Alerts"><span>!</span><i id="alert-count" class="alert-count hidden">0</i></button>
-            <div id="alerts-popover" class="alerts-popover" hidden><div class="alerts-popover-heading"><strong>Alerts</strong><button id="alerts-close" type="button" aria-label="Close alerts">×</button></div><div id="alerts-list" class="alerts-list"></div></div>
+            <button id="alerts-toggle" class="alert-button" type="button" aria-label="Open notifications" aria-expanded="false" title="Notifications">
+              <svg class="notification-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>
+              <i id="alert-count" class="alert-count hidden">0</i>
+            </button>
+            <div id="alerts-popover" class="alerts-popover" hidden><div class="alerts-popover-heading"><strong>Notifications</strong><button id="alerts-close" type="button" aria-label="Close notifications">×</button></div><div id="alerts-list" class="alerts-list"></div></div>
           </div>
           <label class="theme-switch" for="theme-toggle-sidebar" aria-label="Toggle dark mode">
             <input id="theme-toggle-sidebar" type="checkbox" />
@@ -67,7 +70,7 @@
           </div>
           <section class="panel pc-panel pc-apps-panel"><div class="pc-section-head"><div class="panel-heading"><div class="panel-icon green">▦</div><div><h3>Installed apps</h3><p>Software registered for this Windows account or device.</p></div></div><div class="pc-app-actions"><input id="installed-app-search" type="search" placeholder="Search apps" aria-label="Search installed apps"><button id="refresh-installed-apps" class="secondary-button" type="button">Refresh list</button><button id="open-uninstaller" class="secondary-button" type="button">Uninstall apps</button></div></div><div id="installed-apps" class="installed-app-list"><span class="field-note">Loading installed apps...</span></div></section>
           <section class="panel pc-panel pc-files-panel"><div class="pc-section-head"><div class="panel-heading"><div class="panel-icon blue">▧</div><div><h3>File manager</h3><p>Browse and delete items inside a folder you choose.</p></div></div><button id="choose-pc-folder" class="connect-button" type="button">Choose folder</button></div><div id="pc-file-browser" class="pc-file-browser"><span class="field-note">Choose a folder to browse its files.</span></div></section>
-          <section class="panel pc-actions-panel"><div><div class="panel-heading"><div class="panel-icon orange">↻</div><div><h3>Maintenance</h3><p id="pc-update-message">Update Lockdown Blocker, install available Windows updates, or restart this PC.</p></div></div><div class="pc-maintenance-actions"><button id="pc-check-updates" class="secondary-button" type="button">Check app updates</button><button id="pc-update-action" class="secondary-button hidden" type="button">Update app</button><button id="install-windows-updates" class="secondary-button" type="button">Install Windows updates</button><button id="restart-pc" class="danger-button" type="button">Restart PC</button></div><label class="network-toggle"><input id="usb-storage-blocked" type="checkbox"><span>Block USB flash and storage drives</span></label><p id="usb-storage-status" class="field-note">USB keyboards and mice are not affected.</p></div></section>
+          <section class="panel pc-actions-panel"><div><div class="panel-heading"><div class="panel-icon orange">↻</div><div><h3>Maintenance</h3><p id="pc-update-message">Update LabGuard, install available Windows updates, or restart this PC.</p></div></div><div class="pc-maintenance-actions"><button id="pc-check-updates" class="secondary-button" type="button">Check app updates</button><button id="pc-update-action" class="secondary-button hidden" type="button">Update app</button><button id="install-windows-updates" class="secondary-button" type="button">Install Windows updates</button><button id="restart-pc" class="danger-button" type="button">Restart PC</button></div><label class="network-toggle"><input id="usb-storage-blocked" type="checkbox"><span>Block USB flash and storage drives</span></label><p id="usb-storage-status" class="field-note">USB keyboards and mice are not affected.</p></div></section>
         </section>
 
         <section class="summary-grid" aria-label="Blocking summary" data-tab-section="overview">
@@ -86,15 +89,15 @@
           </div>
         </section>
 
-        <section class="panel about-panel" data-tab-section="about" aria-label="About Lockdown Blocker">
+        <section class="panel about-panel" data-tab-section="about" aria-label="About LabGuard">
           <div class="panel-heading about-heading">
             <div class="panel-icon blue">i</div>
             <div>
               <span class="eyebrow">About</span>
-              <h3>Lockdown Blocker</h3>
+              <h3>LabGuard</h3>
             </div>
           </div>
-          <p class="about-description">Lockdown Blocker is a Windows focus-control app designed to block distracting websites and applications, enforce timed locks, and help manage remote computers on the same local network.</p>
+          <p class="about-description">LabGuard is a Windows focus-control app designed to block distracting websites and applications, enforce timed locks, and help manage remote computers on the same local network.</p>
           <div class="about-metrics">
             <div><span>Current version</span><strong id="app-version-about">v--</strong></div>
             <div><span>Update status</span><strong id="about-update-status">Ready</strong></div>

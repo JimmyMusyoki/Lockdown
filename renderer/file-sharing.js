@@ -12,7 +12,7 @@ const selectAllDestinations = document.getElementById('select-all-destinations')
 const selectedDestinationHosts = new Set(initialDestinations.map((device) => device.host));
 
 document.getElementById('device-name').textContent = `${initialDestinations.length} destination PC${initialDestinations.length === 1 ? '' : 's'}`;
-document.getElementById('device-address').textContent = 'Transfers use each PC’s Lockdown Blocker shared folder.';
+document.getElementById('device-address').textContent = 'Transfers use each PC’s LabGuard shared folder.';
 sendButton.title = 'Choose local files to send to the selected PCs';
 sendButton.setAttribute('aria-label', 'Send local files to selected PCs');
 

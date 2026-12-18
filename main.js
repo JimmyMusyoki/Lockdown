@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Menu, Tray, screen, dialog, desktopCapturer, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, Tray, screen, dialog, desktopCapturer, shell, Notification } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const { execFile, spawnSync } = require('child_process');
 const path = require('path');
@@ -77,7 +77,7 @@ function configureWindowsStartup() {
       'add',
       'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run',
       '/v',
-      'Lockdown Blocker',
+      'LabGuard',
       '/t',
       'REG_SZ',
       '/d',
@@ -253,7 +253,7 @@ async function relaySharedFile(sourceHost, file, destinationHosts) {
   const source = validateRemoteHost(sourceHost);
   const destinations = [...new Set(destinationHosts.map(validateRemoteHost))].filter((host) => host !== source);
   if (!destinations.length) throw new Error('Choose at least one destination PC other than the source.');
-  const transferDirectory = path.join(app.getPath('temp'), 'Lockdown Blocker Transfers');
+  const transferDirectory = path.join(app.getPath('temp'), 'LabGuard Transfers');
   await fs.promises.mkdir(transferDirectory, { recursive: true });
   const localCopy = path.join(transferDirectory, `${crypto.randomUUID()}-${path.basename(file?.name || 'shared-file')}`);
   try {
@@ -347,12 +347,12 @@ function configureAutoUpdates() {
 
 function createTray() {
   tray = new Tray(path.join(__dirname, 'renderer', 'spacecraft.png'));
-  tray.setToolTip('Lockdown Blocker');
+  tray.setToolTip('LabGuard');
   const menu = Menu.buildFromTemplate([
     { label: 'Open', click: () => mainWindow.show() },
     { label: 'Stop remote screen sharing', enabled: false, click: () => stopScreenView(remoteScreenSession?.id) },
     { type: 'separator' },
-    { label: 'Quit Lockdown', click: () => { isQuitting = true; app.quit(); } }
+    { label: 'Quit LabGuard', click: () => { isQuitting = true; app.quit(); } }
   ]);
   stopScreenSharingMenuItem = menu.items.find((item) => item.label === 'Stop remote screen sharing');
   tray.setContextMenu(menu);
@@ -646,7 +646,7 @@ app.on('second-instance', () => {
 });
 
 app.whenReady().then(() => {
-  if (process.platform === 'win32') app.setAppUserModelId('com.jimmy.lockdownblocker');
+  if (process.platform === 'win32') app.setAppUserModelId('com.jimmy.labguard');
   Menu.setApplicationMenu(null);
   configureWindowsStartup();
   if (!isBackgroundAgent) {
@@ -1042,6 +1042,26 @@ ipcMain.handle('set-hotspot-sharing-disabled', (_evt, disabled) => {
 ipcMain.handle('get-app-version', () => app.getVersion());
 
 ipcMain.handle('get-update-status', () => updateState);
+
+ipcMain.handle('show-notification', (_event, { title, body } = {}) => {
+  if (typeof title !== 'string' || typeof body !== 'string') {
+    throw new TypeError('Notification title and body must be text.');
+  }
+  if (!Notification.isSupported()) return false;
+
+  const notification = new Notification({
+    title: title.slice(0, 100),
+    body: body.slice(0, 300),
+    icon: appIcon
+  });
+  notification.on('click', () => {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    mainWindow.show();
+    mainWindow.focus();
+  });
+  notification.show();
+  return true;
+});
 
 ipcMain.handle('set-automatic-updates', (_evt, enabled) => {
   automaticUpdates = Boolean(enabled);

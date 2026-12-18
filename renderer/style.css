@@ -149,6 +149,7 @@ h1 { max-width: 540px; margin: 8px 0 8px; font-size: clamp(27px, 3vw, 38px); lin
 .alert-anchor { position: relative; }
 .alert-button { position: relative; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); color: var(--ink); background: var(--white); font-size: 20px; }
 .alert-button:hover { color: var(--green); background: var(--green-soft); }
+.notification-icon { width: 18px; height: 18px; }
 .alert-count { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; border: 2px solid var(--paper); border-radius: 999px; color: white; background: #bc5948; font-size: 9px; font-style: normal; font-weight: 700; }
 .alerts-popover { position: absolute; z-index: 20; top: 46px; right: 0; width: min(320px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 8px; background: var(--white); box-shadow: 0 12px 30px rgba(0, 0, 0, .18); }
 .alerts-popover[hidden] { display: none; }

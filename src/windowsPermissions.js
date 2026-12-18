@@ -1,7 +1,9 @@
 const { execFile } = require('child_process');
 
-const FIREWALL_RULE_NAME = 'Lockdown Blocker Agent';
-const BOOT_TASK_NAME = 'Lockdown Blocker Background Agent';
+const FIREWALL_RULE_NAME = 'LabGuard Agent';
+const BOOT_TASK_NAME = 'LabGuard Background Agent';
+const LEGACY_FIREWALL_RULE_NAME = 'Lockdown Blocker Agent';
+const LEGACY_BOOT_TASK_NAME = 'Lockdown Blocker Background Agent';
 
 function run(command, args) {
   return new Promise((resolve, reject) => {
@@ -14,6 +16,7 @@ function run(command, args) {
 
 async function ensurePrivateNetworkAccess(port) {
   if (process.platform !== 'win32') return { supported: false };
+  await run('netsh', ['advfirewall', 'firewall', 'delete', 'rule', `name=${LEGACY_FIREWALL_RULE_NAME}`]).catch(() => {});
   await run('netsh', ['advfirewall', 'firewall', 'delete', 'rule', `name=${FIREWALL_RULE_NAME}`]).catch(() => {});
   await run('netsh', [
     'advfirewall', 'firewall', 'add', 'rule',
@@ -26,7 +29,8 @@ async function ensurePrivateNetworkAccess(port) {
 
 async function ensureBootAgent(executablePath) {
   if (process.platform !== 'win32') return { supported: false };
-  if (!executablePath) throw new Error('Lockdown executable path is required for the boot agent.');
+  if (!executablePath) throw new Error('LabGuard executable path is required for the boot agent.');
+  await run('schtasks', ['/Delete', '/TN', LEGACY_BOOT_TASK_NAME, '/F']).catch(() => {});
 
   // Run at machine boot as SYSTEM before any Windows account signs in. /F refreshes
   // the executable path after an application update.

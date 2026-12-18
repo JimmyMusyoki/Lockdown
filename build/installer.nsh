@@ -1,6 +1,6 @@
 !macro customInstall
-  MessageBox MB_YESNO|MB_ICONQUESTION "Lockdown Blocker requires Windows Network Discovery on the Private network profile to find and control other PCs. Enable it now?" IDYES network_discovery_allowed
-  Abort "Network Discovery is required to install Lockdown Blocker."
+  MessageBox MB_YESNO|MB_ICONQUESTION "LabGuard requires Windows Network Discovery on the Private network profile to find and control other PCs. Enable it now?" IDYES network_discovery_allowed
+  Abort "Network Discovery is required to install LabGuard."
 
 network_discovery_allowed:
   nsExec::ExecToLog '"$SYSDIR\netsh.exe" advfirewall firewall set rule group="Network Discovery" new enable=yes profile=private'

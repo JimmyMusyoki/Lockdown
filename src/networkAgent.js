@@ -25,7 +25,7 @@ async function loadCertificate(certificateDirectory) {
     return { key: fs.readFileSync(keyPath), cert: fs.readFileSync(certPath) };
   }
   fs.mkdirSync(directory, { recursive: true });
-  const generated = await selfsigned.generate([{ name: 'commonName', value: 'Lockdown Blocker Agent' }], {
+  const generated = await selfsigned.generate([{ name: 'commonName', value: 'LabGuard Agent' }], {
     keySize: 2048,
     days: 3650,
     algorithm: 'sha256'
@@ -231,7 +231,7 @@ async function startNetworkAgent({ getData, getNetworkGroups, updateSites, updat
       return;
     }
     if (request.method === 'GET' && request.url === '/health') {
-      sendJson(response, 200, { ok: true, name: 'Lockdown Blocker Agent' });
+      sendJson(response, 200, { ok: true, name: 'LabGuard Agent' });
       return;
     }
 

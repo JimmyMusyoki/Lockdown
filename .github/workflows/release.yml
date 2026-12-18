@@ -1,4 +1,4 @@
-name: Build and Release Lockdown Blocker
+name: Build and Release LabGuard
 
 on:
   workflow_dispatch:

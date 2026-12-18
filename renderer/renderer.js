@@ -104,6 +104,8 @@ const alertsList = document.getElementById('alerts-list');
 const alertCount = document.getElementById('alert-count');
 const pcUpdateAction = document.getElementById('pc-update-action');
 let pcStatusSnapshot = null;
+let previousAlertTitles = new Set();
+let hasAlertBaseline = false;
 const remotePcAttention = new Map();
 let installedAppsSnapshot = [];
 let pcCurrentRelativePath = '';
@@ -144,7 +146,7 @@ function remoteFailureMessage(error, device) {
     return `${address} is unreachable. Check that it is powered on and connected to the same network.`;
   }
   if (/ECONNREFUSED|Could not reach/i.test(detail)) {
-    return `${address} is online, but its Lockdown agent is not running or port 47821 is blocked.`;
+    return `${address} is online, but its LabGuard agent is not running or port 47821 is blocked.`;
   }
   return `${address}: ${detail || 'Remote command failed.'}`;
 }
@@ -881,7 +883,7 @@ function renderUpdateStatus(state) {
     pcUpdateAction.textContent = state.status === 'downloaded' ? 'Restart and install' : 'Download update';
   }
   const pcUpdateMessage = document.getElementById('pc-update-message');
-  if (pcUpdateMessage) pcUpdateMessage.textContent = state.message || 'Check for a Lockdown Blocker update or restart Windows.';
+  if (pcUpdateMessage) pcUpdateMessage.textContent = state.message || 'Check for a LabGuard update or restart Windows.';
   renderPcAlerts();
   if (checkUpdatesBtn) checkUpdatesBtn.disabled = state.status === 'checking' || state.status === 'downloading';
 }
@@ -897,9 +899,9 @@ function setActiveTab(id) {
     pc: ['This PC', 'System health, installed software, and local files.'],
     network: ['Network', 'Discover and manage computers on your local network.'],
     devices: ['Devices', 'Manage saved computers, groups, and focus rules.'],
-    about: ['About', 'Version and update information for Lockdown Blocker.']
+    about: ['About', 'Version and update information for LabGuard.']
   };
-  if (pageTitle) pageTitle.textContent = pages[id]?.[0] || 'Lockdown Blocker';
+  if (pageTitle) pageTitle.textContent = pages[id]?.[0] || 'LabGuard';
   if (pageSubtitle) pageSubtitle.textContent = pages[id]?.[1] || '';
   document.querySelectorAll('[data-tab-section]').forEach((section) => {
     section.classList.toggle('tab-visible', section.dataset.tabSection === activeTab);
@@ -951,7 +953,7 @@ function remotePcAttentionAlerts(device) {
     return alerts;
   }
   if (snapshot && snapshot.online && !snapshot.agentAvailable) {
-    alerts.push({ title: `${name} agent unavailable`, detail: 'The PC is online, but remote tools cannot reach its Lockdown agent.', tone: 'warning' });
+    alerts.push({ title: `${name} agent unavailable`, detail: 'The PC is online, but remote tools cannot reach its LabGuard agent.', tone: 'warning' });
   }
   const health = snapshot?.health;
   (health?.disks || []).forEach((disk) => {
@@ -968,7 +970,7 @@ function remotePcAttentionAlerts(device) {
   if (['available', 'downloaded'].includes(health?.updateStatus?.status)) {
     const version = health.updateStatus.availableVersion;
     alerts.push({
-      title: `${name}: Lockdown Blocker update available`,
+      title: `${name}: LabGuard update available`,
       detail: version ? `Version ${version} is ready.` : health.updateStatus.message || 'A newer app version is available.',
       tone: 'info'
     });
@@ -1025,6 +1027,21 @@ function renderPcAlerts() {
   alertsList.innerHTML = alerts.length
     ? alerts.map((item) => `<div class="alert-row ${item.tone}"><span class="alert-indicator"></span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.detail)}</small></span></div>`).join('')
     : '<div class="alerts-empty">No active alerts.</div>';
+
+  const newAlerts = hasAlertBaseline ? alerts.filter((item) => !previousAlertTitles.has(item.title)) : [];
+  previousAlertTitles = new Set(alerts.map((item) => item.title));
+  hasAlertBaseline = true;
+  if (newAlerts.length) {
+    showToast(newAlerts.length === 1 ? newAlerts[0].title : `${newAlerts.length} new notifications`);
+    const body = newAlerts.length === 1
+      ? newAlerts[0].detail
+      : newAlerts.slice(0, 3).map((item) => item.title).join(' · ');
+    window.api?.showNotification?.('LabGuard', body).then((shown) => {
+      if (!shown) console.warn('Desktop notifications are unavailable; the alert remains in the app notification list.');
+    }).catch((error) => {
+      console.warn('Could not show desktop notification:', error.message);
+    });
+  }
 }
 
 async function refreshPcStatus() {
@@ -1333,15 +1350,19 @@ alertsToggle?.addEventListener('click', () => {
   const opening = alertsPopover.hidden;
   alertsPopover.hidden = !opening;
   alertsToggle.setAttribute('aria-expanded', String(opening));
+  if (opening) alertsToggle.setAttribute('aria-label', 'Close notifications');
+  else alertsToggle.setAttribute('aria-label', 'Open notifications');
 });
 document.getElementById('alerts-close')?.addEventListener('click', () => {
   alertsPopover.hidden = true;
   alertsToggle.setAttribute('aria-expanded', 'false');
+  alertsToggle.setAttribute('aria-label', 'Open notifications');
 });
 document.addEventListener('click', (event) => {
   if (alertsPopover && !alertsPopover.hidden && !event.target.closest('.alert-anchor')) {
     alertsPopover.hidden = true;
     alertsToggle.setAttribute('aria-expanded', 'false');
+    alertsToggle.setAttribute('aria-label', 'Open notifications');
   }
 });
 scanNetworkBtn.addEventListener('click', scanNetwork);

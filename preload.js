@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('api', {
   setHotspotSharingDisabled: (disabled) => ipcRenderer.invoke('set-hotspot-sharing-disabled', disabled),
   getAppVersion: () => ipcRenderer.invoke('get-app-version'),
   getUpdateStatus: () => ipcRenderer.invoke('get-update-status'),
+  showNotification: (title, body) => ipcRenderer.invoke('show-notification', { title, body }),
   setAutomaticUpdates: (enabled) => ipcRenderer.invoke('set-automatic-updates', enabled),
   checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),
   downloadUpdate: () => ipcRenderer.invoke('download-update'),
